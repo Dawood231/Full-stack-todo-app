@@ -98,7 +98,7 @@ export default function SignupForm() {
     setIsLoading(true);
     try {
       await signup(formData);
-    } catch (error) {
+    } catch {
       // Error is handled by AuthContext with toast
     } finally {
       setIsLoading(false);

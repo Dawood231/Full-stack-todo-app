@@ -69,7 +69,7 @@ export default function DeleteConfirmModal({ task, isOpen, onConfirm, onCancel }
             Delete Task
           </h3>
           <p className="text-sm text-gray-600 text-center mb-6">
-            Are you sure you want to delete "<span className="font-medium">{task.title}</span>"? This action cannot be undone.
+            Are you sure you want to delete &quot;<span className="font-medium">{task.title}</span>&quot;? This action cannot be undone.
           </p>
 
           {/* Actions */}

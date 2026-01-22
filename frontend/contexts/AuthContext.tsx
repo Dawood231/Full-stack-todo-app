@@ -29,7 +29,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // Try to get token from localStorage first, then from cookies
         let storedToken = localStorage.getItem('token');
         console.log('[AuthContext] Token from localStorage:', storedToken ? 'Found' : 'Not found');
-        
+
         if (!storedToken) {
           // Check cookies as fallback
           const cookies = document.cookie.split(';');
@@ -86,11 +86,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setIsAuthenticated(true);
 
       toast.success('Login successful!');
-      
+
       // Use window.location for hard navigation to ensure middleware sees the cookie
       window.location.href = '/dashboard';
-    } catch (error: any) {
-      toast.error(error.message || 'Login failed');
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Login failed';
+      toast.error(message);
       throw error;
     } finally {
       setIsLoading(false);
@@ -122,11 +123,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setIsAuthenticated(true);
 
       toast.success('Account created successfully!');
-      
+
       // Use window.location for hard navigation to ensure middleware sees the cookie
       window.location.href = '/dashboard';
-    } catch (error: any) {
-      toast.error(error.message || 'Signup failed');
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Signup failed';
+      toast.error(message);
       throw error;
     } finally {
       setIsLoading(false);
@@ -148,7 +150,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       toast.success('Logged out successfully');
       router.push('/login');
-    } catch (error: any) {
+    } catch (error: unknown) {
       toast.error('Logout failed');
       console.error('Logout error:', error);
     }

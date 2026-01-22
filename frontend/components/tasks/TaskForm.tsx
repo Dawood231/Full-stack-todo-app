@@ -87,7 +87,7 @@ export default function TaskForm({ initialData, onSubmit, onCancel, isEditMode =
       if (!isEditMode) {
         setFormData({ title: '', description: '' });
       }
-    } catch (error) {
+    } catch {
       // Error is handled by parent component with toast
     } finally {
       setIsLoading(false);
