@@ -49,8 +49,7 @@ export default function Input({
         className={`${baseClasses} ${stateClasses} ${className}`}
         maxLength={maxLength}
         rows={multiline ? rows : undefined}
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        {...(props as any)}
+        {...props}
       />
       <div className="flex justify-between items-center mt-1">
         {error && (
